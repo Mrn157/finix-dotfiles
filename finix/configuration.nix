@@ -16,7 +16,7 @@
       ./modules/terminal
       ./modules/theme
       ./modules/waybar
-      ./modules/yambar
+      ./modules/maybar
       ./modules/wallpaper
       ./modules/neovim
       ./modules/btop
@@ -47,12 +47,20 @@
 
   providers.privileges.rules = lib.optionals config.services.mdevd.enable [
     {
+      users = [ "mrn1" ];
       command = "/run/current-system/sw/bin/poweroff";
       groups = [ config.services.seatd.group ];
       requirePassword = false;
     }
     {
+      users = [ "mrn1" ];
       command = "/run/current-system/sw/bin/reboot";
+      groups = [ config.services.seatd.group ];
+      requirePassword = false;
+    }
+    {
+      users = [ "mrn1" ];
+      command = "/run/current-system/sw/bin/suspend";
       groups = [ config.services.seatd.group ];
       requirePassword = false;
     }
@@ -346,7 +354,7 @@
       ninja meson plocate gnumake mpv tmux steam-run libsm rofimoji chawan nh hyprlauncher zsh tailscale
       dualsensectl pcsx2 mgba reddit-tui openjdk17 emacs android-tools xdg-desktop-portal-gnome impala bolt-launcher
       cliphist openresolv nodejs obs-studio brillo wl-kbptr hydralauncher qutebrowser gamescope xdotool wvkbd
-      fastfetch yazi dtrx
+      fastfetch yazi dtrx gnused caligula swayidle
 
       # Neovim Stuff
       neovim neovide docker-compose-language-service dockerfile-language-server emmet-language-server nixd nil ripgrep
@@ -363,7 +371,7 @@
       inputs.zen-browser.packages."${system}".default
       inputs.pineconemc.packages."${system}".default
 
-      (pkgs.callPackage ./pkgs/yambar/yambar-pkg.nix {})
+      (pkgs.callPackage ./pkgs/maybar/maybar-pkg.nix {})
       # (nixos-rebuild-ng.override { nix = pkgs.lixPackageSets.stable.lix; })
       (pkgs.callPackage ./pkgs/rosepine-gtk-theme/rosepine-gtk-theme.nix {})
       (pkgs.callPackage ./pkgs/dracula-circle-icon-theme/dracula-circle-icon-theme.nix {})

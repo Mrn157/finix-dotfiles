@@ -290,7 +290,7 @@ layout {
 spawn-sh-at-startup "pgrep -x pipewire || (pipewire & sleep 1 && pipewire-pulse && sleep 1 & wireplumber &)"
 
 // The bar that I use
-spawn-at-startup  "yambar" 
+spawn-at-startup  "maybar" 
 
 // My wallpaper
 spawn-sh-at-startup "swaybg -i ~/Pictures/wallpaper.jpg"
@@ -300,6 +300,10 @@ spawn-sh-at-startup "wl-paste --watch cliphist store"
 
 // Brillo restore brightness
 spawn-sh-at-startup "brillo -I"
+
+// Swayidle sleep mode when 3 minutes of inactivity
+spawn-at-startup  "swayidle -w timeout 180 'sudo suspend'"
+
 // spawn-sh-at-startup "python3 ~/.config/niri/float.py"
 
 // To run a shell command (with variables, pipes, etc.), use spawn-sh-at-startup:
@@ -455,13 +459,13 @@ binds {
     // but you need to manually put each argument in separate "" quotes.
 
     // In percentages, -A = increase and U = decrease
-    // Restarts yambar due to yambar being unable to detect when brightness changes
-    XF86MonBrightnessUp   allow-when-locked=true { spawn-sh "pkill yambar; brillo -A 10 && yambar"; }
-    XF86MonBrightnessDown allow-when-locked=true { spawn-sh "pkill yambar; brillo -U 10 && yambar"; }
-    XF86HomePage          allow-when-locked=true { spawn-sh "pkill yambar; brillo -A 5 && yambar"; }
-    XF86Mail              allow-when-locked=true { spawn-sh "pkill yambar; brillo -U 5 && yambar"; }
-    // Previous yambar gets closed, then yambar gets launched
-    Mod+Grave { spawn-sh "pkill yambar; yambar"; }
+    // Restarts maybar due to maybar being unable to detect when brightness changes
+    XF86MonBrightnessUp   allow-when-locked=true { spawn-sh "pkill maybar; brillo -A 10 && maybar"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn-sh "pkill maybar; brillo -U 10 && maybar"; }
+    XF86HomePage          allow-when-locked=true { spawn-sh "pkill maybar; brillo -A 5 && maybar"; }
+    XF86Mail              allow-when-locked=true { spawn-sh "pkill maybar; brillo -U 5 && maybar"; }
+    // Previous maybar gets closed, then maybar gets launched
+    Mod+Grave { spawn-sh "pkill maybar; maybar"; }
 
     Ctrl+Shift+F  { spawn ""; }
     Ctrl+Shift+V  { move-window-down; }

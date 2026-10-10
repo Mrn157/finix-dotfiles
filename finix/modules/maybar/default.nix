@@ -13,9 +13,9 @@ hjem = {
 
         files = {
 
-	 # Yambar Setup
-  	 ".config/yambar" = { 
-	  source = ../yambar;
+	 # Maybar Setup
+  	 ".config/maybar" = { 
+	  source = ../maybar;
           clobber = true;
 	 };
 

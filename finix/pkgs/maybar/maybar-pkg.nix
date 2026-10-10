@@ -25,21 +25,22 @@
   xcbutilcursor,
   xcbutilerrors,
   xcbutilwm,
+  curl,
   waylandSupport ? true,
   x11Support ? true,
 }:
 
 assert (x11Support || waylandSupport);
 stdenv.mkDerivation (finalAttrs: {
-  pname = "yambar";
+  pname = "maybar";
   version = "latest";
 
   src = fetchFromGitea {
     domain = "codeberg.org";
-    owner = "phmcc";
-    repo = "yambar";
-    rev = "f05704d676f6add6347a68e1d72c3620a35b992f";
-    hash = "sha256-gwyDjCTaeyP/D6CyObn7l1VPs3Y10khGAWNioB0f5Q0=";
+    owner = "mrn1";
+    repo = "maybar";
+    rev = "8c64279e0f988c779fc63b693ef3769f038d907d";
+    hash = "sha256-HtXXUbIZsO/BEt2fF+4yDLt3W6qLVw521vOA9ynX/ec=";
   };
 
   outputs = [
@@ -72,6 +73,7 @@ stdenv.mkDerivation (finalAttrs: {
     pulseaudio
     tllist
     udev
+    curl
   ]
   ++ lib.optionals waylandSupport [
     wayland
@@ -90,15 +92,14 @@ stdenv.mkDerivation (finalAttrs: {
 
   mesonFlags = [
     (lib.mesonBool "werror" false)
-    (lib.mesonEnable "backend-x11" x11Support)
-    (lib.mesonEnable "backend-wayland" waylandSupport)
+    "-Dplugin-mpris=disabled"
   ];
 
   meta = {
-    homepage = "https://codeberg.org/phmcc/yambar";
+    homepage = "https://codeberg.org/mrn1/maybar";
     description = "Modular status panel for X11 and Wayland";
     longDescription = ''
-      yambar is a lightweight and configurable status panel (bar, for short) for
+      maybar is a lightweight and configurable status panel (bar, for short) for
       X11 and Wayland, that goes to great lengths to be both CPU and battery
       efficient - polling is only done when absolutely necessary.
 
@@ -122,10 +123,10 @@ stdenv.mkDerivation (finalAttrs: {
       To summarize: a bar displays information provided by modules, using
       particles and decorations. How is configured by you.
     '';
-    changelog = "https://codeberg.org/dnkl/yambar/releases/tag/${finalAttrs.version}";
+    changelog = "https://codeberg.org/mrn1/maybar/releases/tag/${finalAttrs.version}";
     license = lib.licenses.mit;
     maintainers = [ ];
     platforms = lib.platforms.linux;
-    mainProgram = "yambar";
+    mainProgram = "maybar";
   };
 })
