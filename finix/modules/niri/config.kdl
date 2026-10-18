@@ -302,7 +302,7 @@ spawn-sh-at-startup "wl-paste --watch cliphist store"
 spawn-sh-at-startup "brillo -I"
 
 // Swayidle sleep mode when 3 minutes of inactivity
-spawn-at-startup  "swayidle -w timeout 180 'sudo suspend'"
+spawn-at-startup  "~/.config/niri/additional.sh"
 
 // spawn-sh-at-startup "python3 ~/.config/niri/float.py"
 

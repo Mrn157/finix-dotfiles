@@ -14,8 +14,8 @@ hjem = {
         files = {
 
 	 # Niri Setup
-	 ".config/niri/config.kdl" = {
-	   source = ./config.kdl;
+	 ".config/niri" = {
+	   source = ../niri;
            clobber = true;
 	 };
 
