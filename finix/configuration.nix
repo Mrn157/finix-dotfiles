@@ -45,6 +45,11 @@
     environment.CURL_CA_BUNDLE = config.security.pki.caBundle;
   };
 
+  # /tmp permissions fix
+  finit.tmpfiles.rules = lib.mkAfter [
+  "d /tmp 1777 root root -"
+  ];
+
   providers.privileges.rules = lib.optionals config.services.mdevd.enable [
     {
       users = [ "mrn1" ];
