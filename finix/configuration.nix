@@ -54,6 +54,12 @@
     }
     {
       users = [ "mrn1" ];
+      command = "/run/current-system/sw/bin/shutdown";
+      groups = [ config.services.seatd.group ];
+      requirePassword = false;
+    }
+    {
+      users = [ "mrn1" ];
       command = "/run/current-system/sw/bin/reboot";
       groups = [ config.services.seatd.group ];
       requirePassword = false;
@@ -100,6 +106,9 @@
 
   nix-ld.enable = true;
   nix-ld.libraries = with pkgs; [
+    libz
+    libgpg-error
+    libuuid
     mesa
     stdenv.cc.cc
     gcc
@@ -119,6 +128,7 @@
     alsa-lib
     libxkbcommon
     libGL
+    libGLU
     fontconfig
     freetype
     libSM
@@ -318,8 +328,20 @@
 	  ];
   };
 
-  hardware.graphics.enable = true;
-  hardware.graphics.enable32Bit = true;
+hardware.graphics = {
+  enable = true;
+  enable32Bit = true;
+  extraPackages = with pkgs; [
+    vulkan-loader
+    vulkan-validation-layers
+    vulkan-extension-layer
+  ];
+  extraPackages32 = with pkgs; [
+    vulkan-loader
+    vulkan-validation-layers
+    vulkan-extension-layer
+  ];
+};
 
   networking.hostName = "hp"; # Define your hostname.
 
@@ -350,11 +372,11 @@
       grim slurp rose-pine-cursor wl-clipboard qview tray-tui lsfg-vk-ui lsfg-vk 
       rose-pine-hyprcursor fzf gcc gdu protonup-ng protontricks kdiskmark virt-manager qemu_kvm
       mission-center xwayland-satellite wev wgcf wireguard-tools unrar cachix git nixos-rebuild-ng iputils iproute2
-      nix-init nixd python3 yad eza rofi waydroid-helper waydroid steam prismlauncher w3m wget bluetui shadow openssh 
+      nix-init nixd python3 yad eza rofi waydroid-helper waydroid steam w3m wget bluetui shadow openssh 
       ninja meson plocate gnumake mpv tmux steam-run libsm rofimoji chawan nh hyprlauncher zsh tailscale
-      dualsensectl pcsx2 mgba reddit-tui openjdk17 emacs android-tools xdg-desktop-portal-gnome impala bolt-launcher
-      cliphist openresolv nodejs obs-studio brillo wl-kbptr hydralauncher qutebrowser gamescope xdotool wvkbd
-      fastfetch yazi dtrx gnused caligula swayidle
+      dualsensectl pcsx2 mgba reddit-tui openjdk17 emacs gzip android-tools xdg-desktop-portal-gnome impala bolt-launcher
+      cliphist openresolv nodejs obs-studio brillo wl-kbptr hydralauncher gamescope xdotool wvkbd
+      fastfetch yazi dtrx gnused caligula swayidle keyd lutris gnutar curl google-chrome
 
       # Neovim Stuff
       neovim neovide docker-compose-language-service dockerfile-language-server emmet-language-server nixd nil ripgrep
@@ -385,7 +407,6 @@
   ++
 
   (with inputs.pkgs-stable; [
-    lutris-free
   ]);
 
 
