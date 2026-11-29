@@ -641,7 +641,7 @@ binds {
 
     Mod+Shift+Period { spawn-sh "rofimoji --selector-args '-theme ~/.config/rofi/config.rasi' --prompt  --use-icons"; }
     Mod+Shift+V { spawn-sh "rofi -modi :~/.config/rofi/cliphist-rofi-img -show  -config ~/.config/rofi/clipboard.rasi -display-columns 2 -theme ~/.config/rofi/clipboard.rasi"; } 
-    Alt+Shift+F { spawn-sh "wl-kbptr"; } 
+    Alt+Shift+F { spawn-sh "warpd --normal"; } 
 
 
     Mod+R { switch-preset-column-width; }
