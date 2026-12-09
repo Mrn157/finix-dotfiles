@@ -27,6 +27,11 @@ return {
       },
 
       {
+         'wakatime/vim-wakatime',
+          lazy = false,
+      },
+
+      {
         "rmagatti/auto-session",
         lazy = false,
     
