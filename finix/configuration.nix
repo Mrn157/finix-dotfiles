@@ -400,6 +400,7 @@ hardware.graphics = {
       inputs.helium.packages.${system}.default 
       inputs.zen-browser.packages."${system}".default
       inputs.pineconemc.packages."${system}".default
+      inputs.terminal-wakatime.packages."${system}".default
 
       (pkgs.callPackage ./pkgs/maybar/maybar-pkg.nix {})
       # (nixos-rebuild-ng.override { nix = pkgs.lixPackageSets.stable.lix; })

@@ -341,6 +341,22 @@
         "url": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz"
       }
     },
+    "nixpkgs_7": {
+      "locked": {
+        "lastModified": 1749285348,
+        "narHash": "sha256-frdhQvPbmDYaScPFiCnfdh3B/Vh81Uuoo0w5TkWmmjU=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "3e3afe5174c561dee0df6f2c2b2236990146329f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "nvchad-starter": {
       "flake": false,
       "locked": {
@@ -391,6 +407,7 @@
         "nixpkgs-stable": "nixpkgs-stable",
         "pineconemc": "pineconemc",
         "spicetify-nix": "spicetify-nix",
+        "terminal-wakatime": "terminal-wakatime",
         "zen-browser": "zen-browser"
       }
     },
@@ -440,6 +457,24 @@
       "original": {
         "owner": "nix-systems",
         "repo": "default",
+        "type": "github"
+      }
+    },
+    "terminal-wakatime": {
+      "inputs": {
+        "nixpkgs": "nixpkgs_7"
+      },
+      "locked": {
+        "lastModified": 1791278233,
+        "narHash": "sha256-t6q8WszR8rq1CBbbYgRNE20Iq/LE0MzUM/psNhp/ji8=",
+        "owner": "hackclub",
+        "repo": "terminal-wakatime",
+        "rev": "f7ac11e48e8e9673ab0f9ddca7e99479419cdfe0",
+        "type": "github"
+      },
+      "original": {
+        "owner": "hackclub",
+        "repo": "terminal-wakatime",
         "type": "github"
       }
     },

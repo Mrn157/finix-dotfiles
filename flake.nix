@@ -73,6 +73,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    terminal-wakatime = {
+      url = "github:hackclub/terminal-wakatime";
+    };
+
   };
 
   outputs = inputs@{ self, nixpkgs, finix, home-manager, ... }: 
