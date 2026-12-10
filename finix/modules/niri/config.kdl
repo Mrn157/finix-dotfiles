@@ -401,6 +401,23 @@ window-rule {
 }
 
 
+window-rule {
+  match app-id="Emacs" is-focused=true
+  opacity 0.85
+  background-effect {
+    blur true
+  }
+}
+
+window-rule {
+  match app-id="Emacs" is-focused=false
+  opacity 0.80
+  background-effect {
+    blur true
+  }
+}
+
+
 
 // Example: block out two password managers from screen capture.
 // (This example rule is commented out with a "/-" in front.)

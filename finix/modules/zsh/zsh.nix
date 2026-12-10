@@ -94,6 +94,8 @@
       # If I wanted to get that back, Add / in the string
       WORDCHARS="|"
 
+     eval "$(terminal-wakatime init)"
+
 		'';
 	 };
 

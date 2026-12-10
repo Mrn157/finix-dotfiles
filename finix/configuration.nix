@@ -381,7 +381,10 @@ hardware.graphics = {
       ninja meson plocate gnumake mpv tmux steam-run libsm rofimoji chawan nh hyprlauncher zsh tailscale
       dualsensectl pcsx2 mgba reddit-tui openjdk17 emacs gzip android-tools xdg-desktop-portal-gnome impala bolt-launcher
       cliphist openresolv nodejs obs-studio brillo wl-kbptr hydralauncher gamescope xdotool wvkbd
-      fastfetch yazi dtrx gnused caligula swayidle keyd lutris gnutar curl google-chrome warpd
+      fastfetch yazi dtrx gnused caligula swayidle keyd lutris gnutar curl google-chrome warpd 
+
+      # Emacsr dependencies
+      cmake libvterm perl libtool diffutils
 
       # Neovim Stuff
       neovim neovide docker-compose-language-service dockerfile-language-server emmet-language-server nixd nil ripgrep
