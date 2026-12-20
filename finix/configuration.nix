@@ -23,9 +23,6 @@
       ./modules/xdg-desktop-portal
     ];
 
-  # Use latest kernel.
-  # boot.kernelPackages = pkgs.linuxPackages_latest;
-  boot.kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-bore-lto-x86_64-v3;
 
   
   # Make booting silent except for errors
@@ -368,6 +365,8 @@ hardware.graphics = {
     packages = with pkgs; [];
   };
 
+  users.defaultUserShell = pkgs.zsh;
+
   # List packages installed in system profile. To search, run:
   # $ nix search wget
   environment.systemPackages =
@@ -381,7 +380,8 @@ hardware.graphics = {
       ninja meson plocate gnumake mpv tmux steam-run libsm rofimoji chawan nh hyprlauncher zsh tailscale
       dualsensectl pcsx2 mgba reddit-tui openjdk17 emacs gzip android-tools xdg-desktop-portal-gnome impala bolt-launcher
       cliphist openresolv nodejs obs-studio brillo wl-kbptr hydralauncher gamescope xdotool wvkbd
-      fastfetch yazi dtrx gnused caligula swayidle keyd lutris gnutar curl google-chrome warpd 
+      fastfetch yazi dtrx gnused caligula swayidle keyd lutris gnutar curl google-chrome warpd steamcmd
+      glibc xdg-utils
 
       # Emacsr dependencies
       cmake libvterm perl libtool diffutils
